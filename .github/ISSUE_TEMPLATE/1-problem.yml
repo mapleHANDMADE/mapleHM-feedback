@@ -1,0 +1,66 @@
+name: Report a problem
+description: Something does not work, or does not do what it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Everything here is public.** Leave out your name, your e-mail address, your licence key, and files or pictures that you do not want to share.
+        You prefer to write in private? In mapleSTUDIO use **Help → Report a problem…**
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: What you did, step by step, and what you saw.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: input
+    id: version
+    attributes:
+      label: Version of mapleSTUDIO
+      description: Help → About…
+      placeholder: "0.7.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: System
+      options:
+        - Windows 11
+        - Windows 10
+        - Linux
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where in the program?
+      options:
+        - Design
+        - Assembly
+        - Render
+        - CAM
+        - FreeCAD simulator
+        - Somewhere else, or I do not know
+  - type: input
+    id: card
+    attributes:
+      label: Graphics card
+      description: Help → About… Useful when the picture is wrong or the program is slow.
+  - type: textarea
+    id: pictures
+    attributes:
+      label: Pictures
+      description: Drag them here. Look first that they do not show the name of a customer or the folders of your computer.
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Before you send
+      options:
+        - label: I know that this page is public, and there is no personal data or licence key in it.
+          required: true
